@@ -1,0 +1,63 @@
+[
+  { "inputs": [{ "internalType": "address", "name": "_houseWallet", "type": "address" }], "stateMutability": "payable", "type": "constructor" },
+  { "anonymous": false, "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "roundId", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "player", "type": "address" },
+      { "indexed": false, "internalType": "uint256", "name": "stake", "type": "uint256" },
+      { "indexed": false, "internalType": "bytes32", "name": "clientSeedHash", "type": "bytes32" }
+    ], "name": "RoundOpened", "type": "event" },
+  { "anonymous": false, "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "roundId", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "player", "type": "address" },
+      { "indexed": false, "internalType": "uint256", "name": "stake", "type": "uint256" },
+      { "indexed": false, "internalType": "uint256", "name": "payout", "type": "uint256" },
+      { "indexed": false, "internalType": "bytes32", "name": "serverSeed", "type": "bytes32" }
+    ], "name": "RoundSettled", "type": "event" },
+  { "anonymous": false, "inputs": [
+      { "indexed": true, "internalType": "uint256", "name": "roundId", "type": "uint256" },
+      { "indexed": true, "internalType": "address", "name": "player", "type": "address" },
+      { "indexed": false, "internalType": "uint256", "name": "stake", "type": "uint256" }
+    ], "name": "RoundRefunded", "type": "event" },
+
+  { "inputs": [{ "internalType": "bytes32", "name": "clientSeed", "type": "bytes32" }],
+    "name": "deposit", "outputs": [{ "internalType": "uint256", "name": "roundId", "type": "uint256" }],
+    "stateMutability": "payable", "type": "function" },
+
+  { "inputs": [
+      { "internalType": "uint256", "name": "roundId", "type": "uint256" },
+      { "internalType": "bytes32", "name": "serverSeedHash", "type": "bytes32" }
+    ], "name": "commitSeedHash", "outputs": [], "stateMutability": "nonpayable", "type": "function" },
+
+  { "inputs": [
+      { "internalType": "uint256", "name": "roundId", "type": "uint256" },
+      { "internalType": "uint256", "name": "payoutAmount", "type": "uint256" },
+      { "internalType": "bytes32", "name": "serverSeed", "type": "bytes32" }
+    ], "name": "settle", "outputs": [], "stateMutability": "nonpayable", "type": "function" },
+
+  { "inputs": [{ "internalType": "uint256", "name": "roundId", "type": "uint256" }],
+    "name": "refund", "outputs": [], "stateMutability": "nonpayable", "type": "function" },
+
+  { "inputs": [
+      { "internalType": "uint256", "name": "roundId", "type": "uint256" },
+      { "internalType": "address", "name": "player", "type": "address" },
+      { "internalType": "uint256", "name": "payoutAmount", "type": "uint256" }
+    ], "name": "payout", "outputs": [], "stateMutability": "nonpayable", "type": "function" },
+
+  { "inputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }], "name": "rounds",
+    "outputs": [
+      { "internalType": "address", "name": "player", "type": "address" },
+      { "internalType": "uint128", "name": "stake", "type": "uint128" },
+      { "internalType": "uint128", "name": "payout", "type": "uint128" },
+      { "internalType": "bytes32", "name": "clientSeedHash", "type": "bytes32" },
+      { "internalType": "bytes32", "name": "serverSeedHash", "type": "bytes32" },
+      { "internalType": "uint8",   "name": "status", "type": "uint8" },
+      { "internalType": "uint64",  "name": "openedAt", "type": "uint64" },
+      { "internalType": "uint64",  "name": "settledAt", "type": "uint64" }
+    ], "stateMutability": "view", "type": "function" },
+
+  { "inputs": [], "name": "houseWallet", "outputs": [{ "internalType": "address", "name": "", "type": "address" }], "stateMutability": "view", "type": "function" },
+  { "inputs": [], "name": "owner", "outputs": [{ "internalType": "address", "name": "", "type": "address" }], "stateMutability": "view", "type": "function" },
+  { "inputs": [], "name": "minStake", "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }], "stateMutability": "view", "type": "function" },
+  { "inputs": [], "name": "maxStake", "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }], "stateMutability": "view", "type": "function" },
+  { "inputs": [], "name": "nextRoundId", "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }], "stateMutability": "view", "type": "function" }
+]
